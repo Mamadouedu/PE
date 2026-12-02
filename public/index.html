@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MamStyle — Gestion des commandes</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">MamStyle <span>Gestion des commandes</span></div>
+    <button id="btn-nouvelle" class="btn btn-primary">+ Nouvelle commande</button>
+  </header>
+
+  <main class="container">
+    <section id="stats" class="stats"></section>
+
+    <section class="filters">
+      <input id="f-search" type="search" placeholder="Rechercher client, téléphone, article…" />
+      <select id="f-statut"><option value="">Tous les statuts</option></select>
+      <select id="f-mode"><option value="">Tous les modes de paiement</option></select>
+      <select id="f-paiement">
+        <option value="">Tous les paiements</option>
+        <option value="non_paye">Non payé</option>
+        <option value="partiel">Partiellement payé</option>
+        <option value="paye">Payé intégralement</option>
+      </select>
+    </section>
+
+    <section id="liste" class="liste"></section>
+  </main>
+
+  <div id="overlay" class="overlay hidden">
+    <div id="overlay-content" class="overlay-content"></div>
+  </div>
+
+  <template id="tmpl-toast">
+    <div class="toast"></div>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
