@@ -25,7 +25,22 @@ npm start
 
 Puis ouvrir http://localhost:3000 (le port peut être changé avec la variable d'environnement `PORT`).
 
-Les données sont stockées dans un fichier SQLite local (`data/mamstyle.db`, créé automatiquement, non versionné).
+En local, les données sont stockées dans un fichier SQLite local (`data/mamstyle.db`, créé automatiquement, non versionné). En production, l'application utilise [Turso](https://turso.tech) (base SQLite compatible, gratuite et persistante) via les variables d'environnement `TURSO_DATABASE_URL` et `TURSO_AUTH_TOKEN` — sans ces variables, elle retombe automatiquement sur le fichier local.
+
+## Déploiement en ligne (Render + Turso, gratuit)
+
+1. **Créer la base Turso** (gratuit) :
+   - S'inscrire sur https://turso.tech
+   - Créer une base : via leur interface web, ou avec leur CLI (`turso db create mamstyle`)
+   - Récupérer l'URL de connexion (`libsql://....turso.io`) et créer un jeton d'accès (`turso db tokens create mamstyle`, ou via l'interface)
+
+2. **Créer le service sur Render** (gratuit) :
+   - S'inscrire sur https://render.com et connecter le compte GitHub
+   - "New +" → "Blueprint", sélectionner le dépôt `Mamadouedu/PE` et la branche voulue (Render lit automatiquement `render.yaml`)
+   - Lors de la création, renseigner les deux variables demandées : `TURSO_DATABASE_URL` et `TURSO_AUTH_TOKEN` (valeurs obtenues à l'étape 1)
+   - Render construit et déploie automatiquement ; l'URL publique est fournie à la fin (ex. `https://mamstyle-commandes.onrender.com`)
+
+Le plan gratuit de Render met le service en veille après 15 minutes d'inactivité (premier chargement un peu plus lent après une veille), mais les données restent toujours en sécurité sur Turso.
 
 ## Structure
 
